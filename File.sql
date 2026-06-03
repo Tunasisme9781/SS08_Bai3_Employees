@@ -49,6 +49,19 @@ as
 $$;
 
 call adjust_salary(1,null);
+do
+$$
+    declare
+        p_new_salary numeric;
+    begin
+
+        call adjust_salary(3, p_new_salary);
+
+        raise notice 'Lương mới là: %', p_new_salary;
+
+    end;
+$$;
+
 
 -- cách 2
 create or replace procedure adjust_salary_1(p_emp_id INT, OUT p_new_salary NUMERIC)
@@ -75,3 +88,16 @@ begin
 end;
 $$;
 call adjust_salary_1(2,null);
+
+do
+$$
+    declare
+        p_new_salary numeric;
+    begin
+
+        call adjust_salary_1(3, p_new_salary);
+
+        raise notice 'Lương mới là: %', p_new_salary;
+
+    end;
+$$;
